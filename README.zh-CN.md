@@ -222,6 +222,10 @@ tierlist themes
     <td width="40%"><a href="https://github.com/zszdsze/alignment-chart-anything"><img src="https://raw.githubusercontent.com/zszdsze/alignment-chart-anything/main/examples/xiyouji.webp" alt="用 alignment-chart-anything 画的原著《西游记》阵营九宫格。"></a></td>
     <td><b><a href="https://github.com/zszdsze/alignment-chart-anything">alignment-chart-anything</a></b>：万物皆可阵营九宫格。从守序善良到混乱邪恶，也可以自定义坐标轴，每一格都有理由和出处；不服的人可以在网页上把两格拖着互换，再把链接发回去。</td>
   </tr>
+  <tr>
+    <td width="40%"><a href="https://github.com/zszdsze/tech-radar-anything"><img src="https://raw.githubusercontent.com/zszdsze/tech-radar-anything/main/examples/ai-coding.zh.webp" alt="用 tech-radar-anything 画的 AI 编程技术雷达。"></a></td>
+    <td><b><a href="https://github.com/zszdsze/tech-radar-anything">tech-radar-anything</a></b>：万物皆可技术雷达。采纳、试验、评估、暂缓，每个圆点都有理由和出处；不同意的人可以在网页上把圆点拖到别的环，再把链接发回去。</td>
+  </tr>
 </table>
 
 ## 参与贡献
