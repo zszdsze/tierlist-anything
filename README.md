@@ -224,6 +224,10 @@ The whole series, with a gallery of every example, is at **[zszdsze.github.io](h
     <td width="40%"><a href="https://github.com/zszdsze/iceberg-anything"><img src="https://raw.githubusercontent.com/zszdsze/iceberg-anything/main/examples/llm.webp" alt="The LLM Iceberg, drawn with iceberg-anything."></a></td>
     <td><b><a href="https://github.com/zszdsze/iceberg-anything">iceberg-anything</a></b>: turn anything into an iceberg chart. What everyone knows on top, the deep cuts in the abyss, every item explained.</td>
   </tr>
+  <tr>
+    <td width="40%"><a href="https://github.com/zszdsze/alignment-chart-anything"><img src="https://raw.githubusercontent.com/zszdsze/alignment-chart-anything/main/examples/ai-alignment.webp" alt="The AI Alignment Alignment Chart, drawn with alignment-chart-anything."></a></td>
+    <td><b><a href="https://github.com/zszdsze/alignment-chart-anything">alignment-chart-anything</a></b>: turn anything into an alignment chart. Lawful Good to Chaotic Evil, or any two axes, with a reason and a source in every cell, on a page where readers swap the cells to argue back.</td>
+  </tr>
 </table>
 
 ## Contributing

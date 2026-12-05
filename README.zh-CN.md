@@ -218,6 +218,10 @@ tierlist themes
     <td width="40%"><a href="https://github.com/zszdsze/iceberg-anything"><img src="https://raw.githubusercontent.com/zszdsze/iceberg-anything/main/examples/llm.zh.webp" alt="用 iceberg-anything 画的大模型冰山图。"></a></td>
     <td><b><a href="https://github.com/zszdsze/iceberg-anything">iceberg-anything</a></b>：万物皆可画成冰山图。人人都知道的浮在水面上，冷知识沉在深渊里，每一条都有解释。</td>
   </tr>
+  <tr>
+    <td width="40%"><a href="https://github.com/zszdsze/alignment-chart-anything"><img src="https://raw.githubusercontent.com/zszdsze/alignment-chart-anything/main/examples/xiyouji.webp" alt="用 alignment-chart-anything 画的原著《西游记》阵营九宫格。"></a></td>
+    <td><b><a href="https://github.com/zszdsze/alignment-chart-anything">alignment-chart-anything</a></b>：万物皆可阵营九宫格。从守序善良到混乱邪恶，也可以自定义坐标轴，每一格都有理由和出处；不服的人可以在网页上把两格拖着互换，再把链接发回去。</td>
+  </tr>
 </table>
 
 ## 参与贡献
