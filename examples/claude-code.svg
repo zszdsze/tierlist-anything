@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tierlist" viewBox="0 0 1280 822" width="1280" height="822" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-gap="8" data-x0="188" data-caret="#FFFFFF">
+<metadata id="tierlist-source" data-generator="tierlist-anything 0.1.0"><![CDATA[# The Claude Code Features Tier List
+> Ranked by how much each feature changes a developer's daily work with Claude Code
+> As of December 2026 (Claude Code v2.1.337)
+
+footnote: Facts checked against code.claude.com/docs and the claude CLI in December 2026 · an independent ranking, not an official Anthropic one
+
+## S | Changes every session
+- CLAUDE.md | Claude reads it at the start of every session, so build commands, conventions and "never do X" rules stop needing to be re-explained. | https://code.claude.com/docs/en/memory
+- Plan mode | Claude researches and proposes a plan without editing your source, so you fix the approach before any code changes. | https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode
+- Auto mode | Now the default starting mode in the terminal and VS Code, it has a classifier model review actions instead of you, so long tasks run without a stream of permission prompts. | https://code.claude.com/docs/en/permission-modes#eliminate-permission-prompts-with-auto-mode
+- Subagents | Side tasks run in their own context window and hand back only a summary, which keeps the main conversation free of search results and logs you won't need again. | https://code.claude.com/docs/en/sub-agents
+- Checkpoints & /rewind | Every prompt creates a restore point and Esc Esc rewinds code, conversation or both, which makes letting Claude try a risky idea cheap (files changed only by shell commands aren't tracked). | https://code.claude.com/docs/en/checkpointing
+
+## A | Changes most days
+- Skills | Turns the playbooks you keep pasting into /name commands whose body loads only when used, but they pay off only after you write or install them. | https://code.claude.com/docs/en/skills
+- Hooks | Formatting after each edit or blocking a command happens every time instead of when Claude remembers, because hooks are deterministic while CLAUDE.md is only guidance. | https://code.claude.com/docs/en/hooks-guide
+- MCP servers | Claude reads and acts on your issue tracker, database or monitoring directly instead of working from what you paste, though each system needs its own server and a trust check. | https://code.claude.com/docs/en/mcp
+- Auto-compact & /compact | Long sessions keep going when the context fills because Claude Code summarizes older history, and /compact with a focus lets you steer what survives. | https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction
+- /resume & --continue | Sessions are saved as you work, so claude --continue reopens the last one in this directory with its history instead of starting cold. | https://code.claude.com/docs/en/sessions
+- Auto memory | On by default in local sessions, Claude keeps its own notes from your corrections, a quiet gain that needs no effort but is less direct than CLAUDE.md. | https://code.claude.com/docs/en/memory#auto-memory
+- VS Code extension | For VS Code users it becomes the main way to work, with inline diffs, plan review, @-mentions with line ranges and conversations in tabs. | https://code.claude.com/docs/en/vs-code
+- Background tasks | Ctrl+B moves a dev server, test run or subagent to the background, so the conversation carries on while it works. | https://code.claude.com/docs/en/interactive-mode#background-bash-commands
+
+## B | Big for some workflows
+- Git worktrees | Running claude -w <name> gives a session its own checkout on its own branch, which makes two sessions on one repo safe, but it only matters once you work in parallel. | https://code.claude.com/docs/en/worktrees
+- Headless\nmode (-p) | The -p flag turns Claude Code into a scriptable tool for pipes, scripts and CI, a big deal for automation that interactive days never touch. | https://code.claude.com/docs/en/headless
+- Plugins & marketplaces | Installs a bundle of skills, agents, hooks and MCP servers in one step, so its value is the features it delivers rather than a new way of working. | https://code.claude.com/docs/en/plugins/overview
+- Image input | Paste a screenshot with Ctrl+V or drag in a mockup, which is huge for UI bugs and design work and unused on a backend day. | https://code.claude.com/docs/en/common-workflows#work-with-images
+- /code-review | Reviews your branch's changes for correctness bugs inside the session on any plan, a cheap check before you push rather than a change to how you code. | https://code.claude.com/docs/en/code-review-local
+- Agent view | Opened with claude agents, it dispatches and watches many full background sessions from one screen, a new way to work in parallel that is still a research preview. | https://code.claude.com/docs/en/agent-view
+- Cloud sessions | Tasks run on Anthropic-managed infrastructure and keep going after you close your laptop, and --teleport pulls one into your terminal, but they need a paid Claude plan. | https://code.claude.com/docs/en/claude-code-on-the-web
+- Remote Control | Lets you steer a session that keeps running on your own machine from your phone or a browser, great away from the desk and unused at it. | https://code.claude.com/docs/en/remote-control
+- Code intelligence (LSP) | A language-server plugin shows Claude the type errors its own edits introduce and finds symbols by definition, but you install one per language. | https://code.claude.com/docs/en/plugins/code-intelligence
+- JetBrains plugin | Opens Claude's changes in the IDE diff viewer and shares your selection, but it runs the CLI in the IDE's terminal and is still marked Beta. | https://code.claude.com/docs/en/jetbrains
+
+## C | Now and then
+- GitHub Actions | Mention @claude on an issue or pull request and it can implement changes and push commits from CI, which changes team process more than your own day. | https://code.claude.com/docs/en/github-actions
+- Bash sandbox | An OS-enforced limit on the files and hosts Claude's shell commands can reach, set once and rarely noticed, and not available on native Windows. | https://code.claude.com/docs/en/sandboxing
+- Claude in\nChrome | Claude drives a visible Chrome window with your logins to test and debug web apps, essential for front-end checks and idle the rest of the time. | https://code.claude.com/docs/en/chrome
+- /loop | Re-runs a prompt on an interval while the session is open, handy for polling a deploy or babysitting a pull request but rarely needed. | https://code.claude.com/docs/en/scheduled-tasks
+- /goal | Keeps Claude working turn after turn until a model judges your condition met, strong for migrations with a clear finish line and overkill for everyday prompts. | https://code.claude.com/docs/en/goal
+- Dynamic workflows | Claude writes a script that runs many subagents in the background for audits and large migrations, powerful for the few tasks that big. | https://code.claude.com/docs/en/workflows
+- Status line | A shell script you configure shows context use, cost or git branch at the bottom of the screen, useful at a glance but it doesn't change what Claude does. | https://code.claude.com/docs/en/statusline
+- Output styles | Switches Claude's tone and format for a session (Concise, Explanatory, Learning or Proactive), a matter of taste more than capability. | https://code.claude.com/docs/en/output-styles
+
+## D | Niche
+- Agent SDK | Puts Claude Code's agent loop in your own Python or TypeScript app, which changes what you can build, not your daily work in Claude Code. | https://code.claude.com/docs/en/agent-sdk/overview
+- Agent teams | Experimental and off by default, with known limits on resuming and shutdown, so subagents or agent view usually do the job instead. | https://code.claude.com/docs/en/agent-teams
+- Fast mode | Up to 2.5x faster Opus and Fable responses at a higher cost per token, worth it for live debugging but not as a default. | https://code.claude.com/docs/en/fast-mode
+- Vim mode | Vim keys in the prompt box via /config → Editor mode, a comfort for Vim users that changes nothing else. | https://code.claude.com/docs/en/interactive-mode#vim-editor-mode
+]]></metadata>
+<style>.tierlist .it{cursor:default}.tierlist .it.has-note{cursor:pointer}</style>
+<rect x="0" y="0" width="1280" height="822" fill="#1A1A17"/>
+<text x="40" y="79.6" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' font-size="44" font-weight="800" fill="#F3F0E7" letter-spacing="-0.4">The Claude Code Features Tier List</text>
+<text x="40" y="114.7" font-size="18" fill="#A39F93">Ranked by how much each feature changes a developer's daily work with Claude Code</text>
+<text x="40" y="139.9" font-size="18" fill="#A39F93">As of December 2026 (Claude Code v2.1.337)</text>
+<g class="tier" data-t="0" data-y="167.9" data-h="123.5">
+<rect class="row" x="40" y="167.9" width="1200" height="123.5" fill="#262622"/>
+<rect x="40" y="167.9" width="138" height="123.5" fill="#FF7F7F"/>
+<text x="109" y="228.3" font-size="54" font-weight="800" text-anchor="middle" fill="#1A1A17">S</text>
+<text x="109" y="258.2" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">Changes</text>
+<text x="109" y="273.8" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">every session</text>
+</g>
+<g class="tier" data-t="1" data-y="294.4" data-h="107.9">
+<rect class="row" x="40" y="294.4" width="1200" height="107.9" fill="#262622"/>
+<rect x="40" y="294.4" width="138" height="107.9" fill="#FFBF7F"/>
+<text x="109" y="354.9" font-size="54" font-weight="800" text-anchor="middle" fill="#1A1A17">A</text>
+<text x="109" y="384.7" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">Changes most days</text>
+</g>
+<g class="tier" data-t="2" data-y="405.3" data-h="123.5">
+<rect class="row" x="40" y="405.3" width="1200" height="123.5" fill="#262622"/>
+<rect x="40" y="405.3" width="138" height="123.5" fill="#FFDF7F"/>
+<text x="109" y="465.8" font-size="54" font-weight="800" text-anchor="middle" fill="#1A1A17">B</text>
+<text x="109" y="495.7" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">Big for some</text>
+<text x="109" y="511.3" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">workflows</text>
+</g>
+<g class="tier" data-t="3" data-y="531.9" data-h="107.9">
+<rect class="row" x="40" y="531.9" width="1200" height="107.9" fill="#262622"/>
+<rect x="40" y="531.9" width="138" height="107.9" fill="#FFFF7F"/>
+<text x="109" y="592.3" font-size="54" font-weight="800" text-anchor="middle" fill="#1A1A17">C</text>
+<text x="109" y="622.2" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">Now and then</text>
+</g>
+<g class="tier" data-t="4" data-y="642.8" data-h="107.9">
+<rect class="row" x="40" y="642.8" width="1200" height="107.9" fill="#262622"/>
+<rect x="40" y="642.8" width="138" height="107.9" fill="#BFFF7F"/>
+<text x="109" y="703.2" font-size="54" font-weight="800" text-anchor="middle" fill="#1A1A17">D</text>
+<text x="109" y="733.1" font-size="12" text-anchor="middle" fill="#1A1A17" fill-opacity=".72">Niche</text>
+</g>
+<g class="items">
+<g class="it has-note" data-i="0" data-t="0" data-k="0" data-x="188" data-y="187.7" data-w="110" data-h="84"><title>CLAUDE.md: Claude reads it at the start of every session, so build commands, conventions and &quot;never do X&quot; rules stop needing to be re-explained.</title>
+<rect class="tile" x="188" y="187.7" width="110" height="84" rx="7" fill="#F3F0E7"/>
+<text x="243" y="233.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">CLAUDE.md</text>
+</g>
+<g class="it has-note" data-i="1" data-t="0" data-k="1" data-x="306" data-y="187.7" data-w="84" data-h="84"><title>Plan mode: Claude researches and proposes a plan without editing your source, so you fix the approach before any code changes.</title>
+<rect class="tile" x="306" y="187.7" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="348" y="225.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Plan</text>
+<text x="348" y="242.2" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">mode</text>
+</g>
+<g class="it has-note" data-i="2" data-t="0" data-k="2" data-x="398" data-y="187.7" data-w="84" data-h="84"><title>Auto mode: Now the default starting mode in the terminal and VS Code, it has a classifier model review actions instead of you, so long tasks run without a stream of permission prompts.</title>
+<rect class="tile" x="398" y="187.7" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="440" y="225.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Auto</text>
+<text x="440" y="242.2" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">mode</text>
+</g>
+<g class="it has-note" data-i="3" data-t="0" data-k="3" data-x="490" data-y="187.7" data-w="96" data-h="84"><title>Subagents: Side tasks run in their own context window and hand back only a summary, which keeps the main conversation free of search results and logs you won't need again.</title>
+<rect class="tile" x="490" y="187.7" width="96" height="84" rx="7" fill="#F3F0E7"/>
+<text x="538" y="233.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Subagents</text>
+</g>
+<g class="it has-note" data-i="4" data-t="0" data-k="4" data-x="594" data-y="187.7" data-w="108" data-h="84"><title>Checkpoints &amp; /rewind: Every prompt creates a restore point and Esc Esc rewinds code, conversation or both, which makes letting Claude try a risky idea cheap (files changed only by shell commands aren't tracked).</title>
+<rect class="tile" x="594" y="187.7" width="108" height="84" rx="7" fill="#F3F0E7"/>
+<text x="648" y="225.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Checkpoints</text>
+<text x="648" y="242.2" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">&amp; /rewind</text>
+</g>
+<g class="it has-note" data-i="5" data-t="1" data-k="0" data-x="188" data-y="306.4" data-w="84" data-h="84"><title>Skills: Turns the playbooks you keep pasting into /name commands whose body loads only when used, but they pay off only after you write or install them.</title>
+<rect class="tile" x="188" y="306.4" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="230" y="352.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Skills</text>
+</g>
+<g class="it has-note" data-i="6" data-t="1" data-k="1" data-x="280" data-y="306.4" data-w="84" data-h="84"><title>Hooks: Formatting after each edit or blocking a command happens every time instead of when Claude remembers, because hooks are deterministic while CLAUDE.md is only guidance.</title>
+<rect class="tile" x="280" y="306.4" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="322" y="352.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Hooks</text>
+</g>
+<g class="it has-note" data-i="7" data-t="1" data-k="2" data-x="372" data-y="306.4" data-w="84" data-h="84"><title>MCP servers: Claude reads and acts on your issue tracker, database or monitoring directly instead of working from what you paste, though each system needs its own server and a trust check.</title>
+<rect class="tile" x="372" y="306.4" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="414" y="344" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">MCP</text>
+<text x="414" y="360.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">servers</text>
+</g>
+<g class="it has-note" data-i="8" data-t="1" data-k="3" data-x="464" data-y="306.4" data-w="120" data-h="84"><title>Auto-compact &amp; /compact: Long sessions keep going when the context fills because Claude Code summarizes older history, and /compact with a focus lets you steer what survives.</title>
+<rect class="tile" x="464" y="306.4" width="120" height="84" rx="7" fill="#F3F0E7"/>
+<text x="524" y="344" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Auto-compact</text>
+<text x="524" y="360.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">&amp; /compact</text>
+</g>
+<g class="it has-note" data-i="9" data-t="1" data-k="4" data-x="592" data-y="306.4" data-w="92" data-h="84"><title>/resume &amp; --continue: Sessions are saved as you work, so claude --continue reopens the last one in this directory with its history instead of starting cold.</title>
+<rect class="tile" x="592" y="306.4" width="92" height="84" rx="7" fill="#F3F0E7"/>
+<text x="638" y="344" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">/resume &amp;</text>
+<text x="638" y="360.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">--continue</text>
+</g>
+<g class="it has-note" data-i="10" data-t="1" data-k="5" data-x="692" data-y="306.4" data-w="84" data-h="84"><title>Auto memory: On by default in local sessions, Claude keeps its own notes from your corrections, a quiet gain that needs no effort but is less direct than CLAUDE.md.</title>
+<rect class="tile" x="692" y="306.4" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="734" y="344" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Auto</text>
+<text x="734" y="360.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">memory</text>
+</g>
+<g class="it has-note" data-i="11" data-t="1" data-k="6" data-x="784" data-y="306.4" data-w="89" data-h="84"><title>VS Code extension: For VS Code users it becomes the main way to work, with inline diffs, plan review, @-mentions with line ranges and conversations in tabs.</title>
+<rect class="tile" x="784" y="306.4" width="89" height="84" rx="7" fill="#F3F0E7"/>
+<text x="828.5" y="344" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">VS Code</text>
+<text x="828.5" y="360.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">extension</text>
+</g>
+<g class="it has-note" data-i="12" data-t="1" data-k="7" data-x="881" data-y="306.4" data-w="104" data-h="84"><title>Background tasks: Ctrl+B moves a dev server, test run or subagent to the background, so the conversation carries on while it works.</title>
+<rect class="tile" x="881" y="306.4" width="104" height="84" rx="7" fill="#F3F0E7"/>
+<text x="933" y="344" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Background</text>
+<text x="933" y="360.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">tasks</text>
+</g>
+<g class="it has-note" data-i="13" data-t="2" data-k="0" data-x="188" data-y="425.1" data-w="93" data-h="84"><title>Git worktrees: Running claude -w &lt;name&gt; gives a session its own checkout on its own branch, which makes two sessions on one repo safe, but it only matters once you work in parallel.</title>
+<rect class="tile" x="188" y="425.1" width="93" height="84" rx="7" fill="#F3F0E7"/>
+<text x="234.5" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Git</text>
+<text x="234.5" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">worktrees</text>
+</g>
+<g class="it has-note" data-i="14" data-t="2" data-k="1" data-x="289" data-y="425.1" data-w="89" data-h="84"><title>Headless mode (-p): The -p flag turns Claude Code into a scriptable tool for pipes, scripts and CI, a big deal for automation that interactive days never touch.</title>
+<rect class="tile" x="289" y="425.1" width="89" height="84" rx="7" fill="#F3F0E7"/>
+<text x="333.5" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Headless</text>
+<text x="333.5" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">mode (-p)</text>
+</g>
+<g class="it has-note" data-i="15" data-t="2" data-k="2" data-x="386" data-y="425.1" data-w="117" data-h="84"><title>Plugins &amp; marketplaces: Installs a bundle of skills, agents, hooks and MCP servers in one step, so its value is the features it delivers rather than a new way of working.</title>
+<rect class="tile" x="386" y="425.1" width="117" height="84" rx="7" fill="#F3F0E7"/>
+<text x="444.5" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Plugins &amp;</text>
+<text x="444.5" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">marketplaces</text>
+</g>
+<g class="it has-note" data-i="16" data-t="2" data-k="3" data-x="511" data-y="425.1" data-w="84" data-h="84"><title>Image input: Paste a screenshot with Ctrl+V or drag in a mockup, which is huge for UI bugs and design work and unused on a backend day.</title>
+<rect class="tile" x="511" y="425.1" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="553" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Image</text>
+<text x="553" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">input</text>
+</g>
+<g class="it has-note" data-i="17" data-t="2" data-k="4" data-x="603" data-y="425.1" data-w="114" data-h="84"><title>/code-review: Reviews your branch's changes for correctness bugs inside the session on any plan, a cheap check before you push rather than a change to how you code.</title>
+<rect class="tile" x="603" y="425.1" width="114" height="84" rx="7" fill="#F3F0E7"/>
+<text x="660" y="471.2" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">/code-review</text>
+</g>
+<g class="it has-note" data-i="18" data-t="2" data-k="5" data-x="725" data-y="425.1" data-w="84" data-h="84"><title>Agent view: Opened with claude agents, it dispatches and watches many full background sessions from one screen, a new way to work in parallel that is still a research preview.</title>
+<rect class="tile" x="725" y="425.1" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="767" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Agent</text>
+<text x="767" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">view</text>
+</g>
+<g class="it has-note" data-i="19" data-t="2" data-k="6" data-x="817" data-y="425.1" data-w="84" data-h="84"><title>Cloud sessions: Tasks run on Anthropic-managed infrastructure and keep going after you close your laptop, and --teleport pulls one into your terminal, but they need a paid Claude plan.</title>
+<rect class="tile" x="817" y="425.1" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="859" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Cloud</text>
+<text x="859" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">sessions</text>
+</g>
+<g class="it has-note" data-i="20" data-t="2" data-k="7" data-x="909" data-y="425.1" data-w="84" data-h="84"><title>Remote Control: Lets you steer a session that keeps running on your own machine from your phone or a browser, great away from the desk and unused at it.</title>
+<rect class="tile" x="909" y="425.1" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="951" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Remote</text>
+<text x="951" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Control</text>
+</g>
+<g class="it has-note" data-i="21" data-t="2" data-k="8" data-x="1001" data-y="425.1" data-w="102" data-h="84"><title>Code intelligence (LSP): A language-server plugin shows Claude the type errors its own edits introduce and finds symbols by definition, but you install one per language.</title>
+<rect class="tile" x="1001" y="425.1" width="102" height="84" rx="7" fill="#F3F0E7"/>
+<text x="1052" y="454.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Code</text>
+<text x="1052" y="471.2" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">intelligence</text>
+<text x="1052" y="488.1" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">(LSP)</text>
+</g>
+<g class="it has-note" data-i="22" data-t="2" data-k="9" data-x="1111" data-y="425.1" data-w="91" data-h="84"><title>JetBrains plugin: Opens Claude's changes in the IDE diff viewer and shares your selection, but it runs the CLI in the IDE's terminal and is still marked Beta.</title>
+<rect class="tile" x="1111" y="425.1" width="91" height="84" rx="7" fill="#F3F0E7"/>
+<text x="1156.5" y="462.7" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">JetBrains</text>
+<text x="1156.5" y="479.6" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">plugin</text>
+</g>
+<g class="it has-note" data-i="23" data-t="3" data-k="0" data-x="188" data-y="543.8" data-w="84" data-h="84"><title>GitHub Actions: Mention @claude on an issue or pull request and it can implement changes and push commits from CI, which changes team process more than your own day.</title>
+<rect class="tile" x="188" y="543.8" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="230" y="581.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">GitHub</text>
+<text x="230" y="598.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Actions</text>
+</g>
+<g class="it has-note" data-i="24" data-t="3" data-k="1" data-x="280" data-y="543.8" data-w="84" data-h="84"><title>Bash sandbox: An OS-enforced limit on the files and hosts Claude's shell commands can reach, set once and rarely noticed, and not available on native Windows.</title>
+<rect class="tile" x="280" y="543.8" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="322" y="581.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Bash</text>
+<text x="322" y="598.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">sandbox</text>
+</g>
+<g class="it has-note" data-i="25" data-t="3" data-k="2" data-x="372" data-y="543.8" data-w="86" data-h="84"><title>Claude in Chrome: Claude drives a visible Chrome window with your logins to test and debug web apps, essential for front-end checks and idle the rest of the time.</title>
+<rect class="tile" x="372" y="543.8" width="86" height="84" rx="7" fill="#F3F0E7"/>
+<text x="415" y="581.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Claude in</text>
+<text x="415" y="598.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Chrome</text>
+</g>
+<g class="it has-note" data-i="26" data-t="3" data-k="3" data-x="466" data-y="543.8" data-w="84" data-h="84"><title>/loop: Re-runs a prompt on an interval while the session is open, handy for polling a deploy or babysitting a pull request but rarely needed.</title>
+<rect class="tile" x="466" y="543.8" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="508" y="589.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">/loop</text>
+</g>
+<g class="it has-note" data-i="27" data-t="3" data-k="4" data-x="558" data-y="543.8" data-w="84" data-h="84"><title>/goal: Keeps Claude working turn after turn until a model judges your condition met, strong for migrations with a clear finish line and overkill for everyday prompts.</title>
+<rect class="tile" x="558" y="543.8" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="600" y="589.9" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">/goal</text>
+</g>
+<g class="it has-note" data-i="28" data-t="3" data-k="5" data-x="650" data-y="543.8" data-w="96" data-h="84"><title>Dynamic workflows: Claude writes a script that runs many subagents in the background for audits and large migrations, powerful for the few tasks that big.</title>
+<rect class="tile" x="650" y="543.8" width="96" height="84" rx="7" fill="#F3F0E7"/>
+<text x="698" y="581.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Dynamic</text>
+<text x="698" y="598.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">workflows</text>
+</g>
+<g class="it has-note" data-i="29" data-t="3" data-k="6" data-x="754" data-y="543.8" data-w="84" data-h="84"><title>Status line: A shell script you configure shows context use, cost or git branch at the bottom of the screen, useful at a glance but it doesn't change what Claude does.</title>
+<rect class="tile" x="754" y="543.8" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="796" y="581.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Status</text>
+<text x="796" y="598.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">line</text>
+</g>
+<g class="it has-note" data-i="30" data-t="3" data-k="7" data-x="846" data-y="543.8" data-w="84" data-h="84"><title>Output styles: Switches Claude's tone and format for a session (Concise, Explanatory, Learning or Proactive), a matter of taste more than capability.</title>
+<rect class="tile" x="846" y="543.8" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="888" y="581.5" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Output</text>
+<text x="888" y="598.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">styles</text>
+</g>
+<g class="it has-note" data-i="31" data-t="4" data-k="0" data-x="188" data-y="654.7" data-w="84" data-h="84"><title>Agent SDK: Puts Claude Code's agent loop in your own Python or TypeScript app, which changes what you can build, not your daily work in Claude Code.</title>
+<rect class="tile" x="188" y="654.7" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="230" y="692.4" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Agent</text>
+<text x="230" y="709.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">SDK</text>
+</g>
+<g class="it has-note" data-i="32" data-t="4" data-k="1" data-x="280" data-y="654.7" data-w="84" data-h="84"><title>Agent teams: Experimental and off by default, with known limits on resuming and shutdown, so subagents or agent view usually do the job instead.</title>
+<rect class="tile" x="280" y="654.7" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="322" y="692.4" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Agent</text>
+<text x="322" y="709.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">teams</text>
+</g>
+<g class="it has-note" data-i="33" data-t="4" data-k="2" data-x="372" data-y="654.7" data-w="84" data-h="84"><title>Fast mode: Up to 2.5x faster Opus and Fable responses at a higher cost per token, worth it for live debugging but not as a default.</title>
+<rect class="tile" x="372" y="654.7" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="414" y="692.4" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Fast</text>
+<text x="414" y="709.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">mode</text>
+</g>
+<g class="it has-note" data-i="34" data-t="4" data-k="3" data-x="464" data-y="654.7" data-w="84" data-h="84"><title>Vim mode: Vim keys in the prompt box via /config → Editor mode, a comfort for Vim users that changes nothing else.</title>
+<rect class="tile" x="464" y="654.7" width="84" height="84" rx="7" fill="#F3F0E7"/>
+<text x="506" y="692.4" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">Vim</text>
+<text x="506" y="709.3" font-size="14.6" font-weight="700" text-anchor="middle" fill="#1A1A17">mode</text>
+</g>
+</g>
+<text x="40" y="785.7" font-size="13" fill="#A39F93">Facts checked against code.claude.com/docs and the claude CLI in December 2026 · an independent ranking, not an official Anthropic one</text>
+<text x="1240" y="785.7" font-size="13" fill="#A39F93" text-anchor="end">made with tierlist-anything</text>
+</svg>

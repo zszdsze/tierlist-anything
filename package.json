@@ -1,0 +1,51 @@
+{
+  "name": "tierlist-anything",
+  "version": "0.1.0",
+  "description": "Turn anything into a tier list. An agent skill and a zero-dependency renderer for tier lists with a reason for every pick (SVG, interactive HTML where readers drag tiles to re-rank, PNG).",
+  "type": "module",
+  "bin": {
+    "tierlist-anything": "skills/tierlist/scripts/tierlist.mjs",
+    "tierlist": "skills/tierlist/scripts/tierlist.mjs"
+  },
+  "exports": {
+    ".": "./skills/tierlist/scripts/tierlist-core.mjs",
+    "./templates": "./skills/tierlist/scripts/templates.mjs"
+  },
+  "files": [
+    "skills/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/tierlist.test.mjs",
+    "examples": "node scripts/build-examples.mjs",
+    "check": "node scripts/build-examples.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "tier-list",
+    "tierlist",
+    "tier-list-maker",
+    "ranking",
+    "meme",
+    "infographic",
+    "visualization",
+    "svg",
+    "llm"
+  ],
+  "author": "zszdsze (https://github.com/zszdsze)",
+  "homepage": "https://github.com/zszdsze/tierlist-anything",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zszdsze/tierlist-anything.git"
+  },
+  "bugs": "https://github.com/zszdsze/tierlist-anything/issues",
+  "license": "MIT"
+}

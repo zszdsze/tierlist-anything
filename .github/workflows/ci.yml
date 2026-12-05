@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: node --test test/tierlist.test.mjs
+      - name: Every example renders with zero warnings
+        run: node scripts/build-examples.mjs --check
+      - name: CLI smoke test
+        run: |
+          for kind in basic food; do
+            node skills/tierlist/scripts/tierlist.mjs new $kind > /tmp/$kind.tier
+            node skills/tierlist/scripts/tierlist.mjs check /tmp/$kind.tier --strict
+            node skills/tierlist/scripts/tierlist.mjs new $kind --lang zh | node skills/tierlist/scripts/tierlist.mjs check - --strict
+          done
+          node skills/tierlist/scripts/tierlist.mjs render /tmp/food.tier -o /tmp/food.svg
+          node skills/tierlist/scripts/tierlist.mjs render /tmp/food.tier -o /tmp/food.html
+          test -s /tmp/food.svg && test -s /tmp/food.html
+      - name: The HTML page runs in a browser, and a dragged tile moves
+        if: matrix.node == 22
+        run: node scripts/check-page.mjs examples/claude-code.tier

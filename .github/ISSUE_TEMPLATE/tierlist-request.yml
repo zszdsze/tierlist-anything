@@ -1,0 +1,23 @@
+name: Request a tier list
+description: Suggest a topic for the gallery. Good ones get made and added to the examples.
+title: "[Tier list] "
+labels: ["tier list request"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: What should be ranked, and by what?
+      placeholder: Vector databases, ranked by how easy they are to run yourself
+    validations:
+      required: true
+  - type: textarea
+    id: items
+    attributes:
+      label: Items and opinions (optional)
+      description: Things that must be on it, and where you would put them. Sources welcome.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [English, 中文, Other]

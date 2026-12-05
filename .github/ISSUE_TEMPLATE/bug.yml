@@ -1,0 +1,24 @@
+name: Something looks wrong
+description: A tier list renders badly, check gives a wrong message, or the CLI fails.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: source
+    attributes:
+      label: The .tier source
+      description: Paste the file (or a link to a page with your order).
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Agent and Node version
+      placeholder: Claude Code 2.x, Node 22, macOS

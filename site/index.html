@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tier List Maker · free AI tier list generator · tierlist-anything</title>
+<meta name="description" content="Make a tier list of anything, free in your browser: S to D (or 夯 to 拉), a reason for every pick, drag tiles to re-rank, export SVG and PNG. Open source, and an agent skill that lets Claude Code, Codex or Cursor research and rank the list for you.">
+<link rel="canonical" href="https://zszdsze.github.io/tierlist-anything/">
+<link rel="alternate" hreflang="en" href="https://zszdsze.github.io/tierlist-anything/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://zszdsze.github.io/tierlist-anything/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://zszdsze.github.io/tierlist-anything/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "tierlist-anything",
+ "alternateName": ["Tier List Maker", "AI Tier List Generator", "排行榜生成器", "从夯到拉生成器"], "url": "https://zszdsze.github.io/tierlist-anything/",
+ "description": "A free, open-source tier list maker and agent skill: ranked tiles in coloured tiers, a reason for every pick, and tiles anyone can drag to re-rank and share.",
+ "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in the browser)", "inLanguage": ["en", "zh-Hans"],
+ "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+ "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/zszdsze/tierlist-anything",
+ "sameAs": ["https://github.com/zszdsze/tierlist-anything"], "author": {"@type": "Person", "name": "zszdsze", "url": "https://github.com/zszdsze"}}
+</script>
+<meta property="og:title" content="tierlist-anything: turn anything into a tier list">
+<meta property="og:description" content="An agent skill for Claude Code, Codex, Cursor and more. Your agent ranks anything with a reason for every pick; readers drag the tiles to argue back.">
+<meta property="og:image" content="https://zszdsze.github.io/tierlist-anything/social-preview.png">
+<meta property="og:url" content="https://zszdsze.github.io/tierlist-anything/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A1A17'/%3E%3Crect x='3' y='4' width='8' height='7' rx='1.5' fill='%23FF7F7F'/%3E%3Crect x='3' y='12.5' width='8' height='7' rx='1.5' fill='%23FFBF7F'/%3E%3Crect x='3' y='21' width='8' height='7' rx='1.5' fill='%23FFFF7F'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.5' fill='%23F3F0E7'/%3E%3Crect x='21.5' y='4' width='7' height='7' rx='1.5' fill='%23F3F0E7'/%3E%3Crect x='13' y='12.5' width='7' height='7' rx='1.5' fill='%23F3F0E7'/%3E%3Crect x='13' y='21' width='7' height='7' rx='1.5' fill='%23F3F0E7'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #ffffff; --panel: #f6f7f9; --ink: #1b1b1f; --muted: #6f7079; --line: #e3e5ea; --accent: #2f6fdb; --code: #f3f4f6;
+  --font: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d1117; --panel: #151b23; --ink: #e8ecf1; --muted: #8b95a1; --line: #262d36; --accent: #5aa2ff; --code: #1b222b; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); }
+a { color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; font-size: 18px; white-space: nowrap; }
+.brand svg { width: 28px; height: 28px; }
+nav { display: flex; gap: 18px; margin-left: auto; align-items: center; font-size: 14px; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 9px; padding: 7px 12px; font: 600 13px/1 var(--font); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.hero { padding: 56px 0 28px; }
+.tiers { display: flex; gap: 4px; margin-bottom: 22px; }
+.tiers i { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; font: 800 16px/1 var(--font); font-style: normal; color: #1A1A17; }
+h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 16px; font-weight: 800; }
+.lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 780px; margin: 0 0 24px; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.play { padding: 18px 0 40px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.toolbar select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 9px; padding: 7px 10px; font: 600 13px var(--font); }
+.toolbar label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.toolbar .sp { flex: 1; }
+.panes { display: grid; grid-template-columns: minmax(290px, 0.62fr) 1.75fr; gap: 12px; height: clamp(440px, 68vh, 720px); }
+.editor { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); min-height: 0; }
+textarea { flex: 1; width: 100%; border: 0; outline: 0; resize: none; padding: 14px 16px; background: transparent; color: var(--ink); font: 13px/1.6 var(--mono); tab-size: 2; }
+#diag { border-top: 1px solid var(--line); max-height: 34%; overflow: auto; font: 12px/1.5 var(--mono); padding: 8px 14px; color: var(--muted); }
+#diag .e { color: #e1251b; } #diag .w { color: #c27700; } #diag .ok { color: #00a04a; }
+.preview { border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: #1A1A17; display: flex; flex-direction: column; min-height: 0; }
+.preview svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.preview .tierlist .it { cursor: grab; }
+.preview .tierlist .it:hover .tile { stroke: currentColor; }
+.why { min-height: 44px; border-top: 1px solid var(--line); padding: 10px 14px; font-size: 14px; color: var(--muted); background: var(--panel); border-radius: 0 0 12px 12px; margin-top: -1px; }
+.why b { color: var(--ink); }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+section h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 6px; }
+section .sub { color: var(--muted); margin: 0 0 20px; }
+.gallery, .rerank, .how { padding: 40px 0; border-top: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; background: #1A1A17; display: block; border-bottom: 1px solid var(--line); }
+.card div { padding: 12px 14px 14px; display: flex; gap: 10px; align-items: center; }
+.card b { font-size: 15px; } .card span { color: var(--muted); font-size: 13px; display: block; }
+.card .btn { margin-left: auto; }
+.xlinks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.xlinks a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; }
+.xlinks a:hover { border-color: var(--accent); }
+.xlinks b { font-size: 15px; } .xlinks span { color: var(--muted); font-size: 13px; }
+.install { padding: 40px 0 60px; border-top: 1px solid var(--line); }
+.faq { margin-top: 22px; max-width: 860px; }
+.faq h3 { font-size: 16px; margin: 18px 0 4px; }
+.faq p { margin: 0; color: var(--muted); font-size: 15px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.step { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--panel); }
+.step h3 { margin: 0 0 8px; font-size: 16px; }
+.step p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+pre { margin: 0; background: var(--code); border-radius: 9px; padding: 10px 60px 10px 12px; font: 12.5px/1.6 var(--mono); position: relative; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre button { position: absolute; top: 6px; right: 6px; font-size: 11px; padding: 4px 7px; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 9px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+@media (max-width: 860px) {
+  .panes { grid-template-columns: 1fr; height: auto; }
+  .preview { order: -1; max-height: 70vh; }
+  .editor { height: 42vh; }
+  nav { gap: 10px; }
+  nav .hide-sm { display: none; }
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1A1A17"/><rect x="3" y="4" width="8" height="7" rx="1.5" fill="#FF7F7F"/><rect x="3" y="12.5" width="8" height="7" rx="1.5" fill="#FFBF7F"/><rect x="3" y="21" width="8" height="7" rx="1.5" fill="#FFFF7F"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#F3F0E7"/><rect x="21.5" y="4" width="7" height="7" rx="1.5" fill="#F3F0E7"/><rect x="13" y="12.5" width="7" height="7" rx="1.5" fill="#F3F0E7"/><rect x="13" y="21" width="7" height="7" rx="1.5" fill="#F3F0E7"/></svg>
+      tierlist-anything
+    </a>
+    <nav>
+      <a href="#play" class="hide-sm" data-i18n="nav.play">Playground</a>
+      <a href="#gallery" class="hide-sm" data-i18n="nav.gallery">Gallery</a>
+      <a href="#install" class="hide-sm" data-i18n="nav.install">Install</a>
+      <button class="btn" id="lang" type="button">中文</button>
+      <a class="btn primary" href="https://github.com/zszdsze/tierlist-anything">★ GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="tiers"><i style="background:#FF7F7F">S</i><i style="background:#FFBF7F">A</i><i style="background:#FFDF7F">B</i><i style="background:#FFFF7F">C</i><i style="background:#BFFF7F">D</i></div>
+      <h1 data-i18n="hero.title">Turn anything into a tier list.</h1>
+      <p class="lede" data-i18n="hero.lede">A free tier list maker, and an agent skill for Claude Code, Codex, Cursor, Gemini CLI and more. Your agent researches any topic, ranks it from S to D with a reason for every pick, and draws the tier list. Every page it makes lets readers drag the tiles into their own order and share it as a link.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install" data-i18n="hero.install">Install the skill</a>
+        <a class="btn" href="#play" data-i18n="hero.try">Make one in the browser</a>
+        <a class="btn" href="https://github.com/zszdsze/tierlist-anything" data-i18n="hero.source">Source on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="play" id="play">
+    <div class="wrap">
+      <div class="toolbar">
+        <select id="example" aria-label="Example"></select>
+        <label><input type="checkbox" id="explain"> <span data-i18n="tb.explain">reasons under the list</span></label>
+        <select id="theme" aria-label="Theme">
+          <option value="" data-i18n="tb.theme">theme: from file</option>
+          <option value="classic">classic</option>
+          <option value="light">light</option>
+          <option value="paper">paper</option>
+        </select>
+        <select id="aspect" aria-label="Shape">
+          <option value="" data-i18n="tb.natural">shape: natural</option>
+          <option value="3:4">3:4</option>
+          <option value="4:5">4:5</option>
+          <option value="9:16">9:16</option>
+        </select>
+        <span class="sp"></span>
+        <button class="btn" id="share" type="button" data-i18n="tb.share">Copy share link</button>
+        <button class="btn" id="dl-svg" type="button">SVG</button>
+        <button class="btn" id="dl-png" type="button">PNG</button>
+        <button class="btn" id="open" type="button" data-i18n="tb.open">Open as a page</button>
+      </div>
+      <div class="panes">
+        <div class="editor">
+          <textarea id="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label=".tier source"></textarea>
+          <div id="diag"></div>
+        </div>
+        <div>
+          <div class="preview" id="preview" style="height:calc(100% - 43px)"><div id="stage"></div></div>
+          <div class="why" id="why" data-i18n="tb.why">Click a tile to read its reason. Drag it to another tier to re-rank.</div>
+        </div>
+      </div>
+      <p class="hint" data-i18n="tb.hint">Edit the text on the left; the list redraws as you type. Tiers are ## headings, best first; items are "- Name | reason | source". Drag a tile on the right and the text moves with it. An emoji at the start of a name becomes the tile's picture.</p>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <h2 data-i18n="g.title">Gallery</h2>
+      <p class="sub" data-i18n="g.sub">Every one of these is a plain-text .tier file. Open it in the editor and change anything.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="rerank" id="rerank">
+    <div class="wrap">
+      <h2 data-i18n="x.title">Disagree? Re-rank them.</h2>
+      <p class="sub" data-i18n="x.sub">Each example as a page of its own: click a tile for the reason, drag the tiles into your order, then copy the link and send it back.</p>
+      <ul class="xlinks" id="xlinks"></ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2 data-i18n="h.title">How to make a tier list</h2>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="h.s1">1. Say what you rank by</h3><p data-i18n="h.s1p">"Best" for whom, for what? Put the criterion in the subtitle: "> Ranked by how much they help a beginner". Arguments get better when everyone knows the rules.</p></div>
+        <div class="step"><h3 data-i18n="h.s2">2. Write the tiers and items</h3><p data-i18n="h.s2p">In the editor above, every ## heading is a tier, best first, and every item is a line: "-&nbsp;Name | why it is in this tier". Start a name with an emoji for a picture.</p></div>
+        <div class="step"><h3 data-i18n="h.s3">3. Download or share</h3><p data-i18n="h.s3p">Save the list as SVG or PNG, copy a share link, or open it as a page where anyone can drag the tiles. Pick the 3:4 shape for social feeds.</p></div>
+      </div>
+      <div class="faq">
+        <h3 data-i18n="q.what">What is a tier list?</h3>
+        <p data-i18n="q.whatp">A ranking drawn as rows: S at the top for the best, then A, B, C and D, each row holding the things that earned it. It shows a whole field at a glance, and it is made to be argued with.</p>
+        <h3 data-i18n="q.free">Is this tier list maker free?</h3>
+        <p data-i18n="q.freep">Yes. It is open source (MIT), needs no account and runs entirely in your browser; nothing you type is uploaded.</p>
+        <h3 data-i18n="q.ai">Can AI make the tier list for me?</h3>
+        <p data-i18n="q.aip">Yes. tierlist-anything is also an agent skill: install it in Claude Code, Codex, Cursor or Gemini CLI and ask for a tier list of anything. The agent researches the topic, picks a criterion, writes a reason for every placement, and the renderer draws the list.</p>
+        <h3 data-i18n="q.drag">Can people re-rank my list?</h3>
+        <p data-i18n="q.dragp">Yes. On every page it makes, readers can drag tiles to other tiers; the page remembers where you put each one, and their order travels in the link they share back.</p>
+        <h3 data-i18n="q.zh">Does it work in Chinese?</h3>
+        <p data-i18n="q.zhp">Yes: Chinese names and reasons, Chinese line breaking, full-width punctuation, the 夯 / 顶级 / 人上人 / NPC / 拉完了 tiers, and a 3:4 layout for 小红书.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2 data-i18n="i.title">Use it with your agent</h2>
+      <p class="sub" data-i18n="i.sub">Then just ask: “/tierlist the vector databases I could use, ranked for a small team”.</p>
+      <div class="steps">
+        <div class="step"><h3>Claude Code</h3><p data-i18n="i.cc">Install as a plugin.</p><pre>claude plugin marketplace add zszdsze/tierlist-anything
+claude plugin install tierlist@tierlist-anything</pre></div>
+        <div class="step"><h3 data-i18n="i.any">Any agent</h3><p data-i18n="i.anyp">Codex, Cursor, Gemini CLI, OpenCode and others, with the skills CLI.</p><pre>npx skills add zszdsze/tierlist-anything</pre></div>
+        <div class="step"><h3 data-i18n="i.cli">Just the renderer</h3><p data-i18n="i.clip">No agent needed. Node 18+.</p><pre>npx github:zszdsze/tierlist-anything render list.tier --png</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">MIT License · <a href="https://github.com/zszdsze/tierlist-anything">github.com/zszdsze/tierlist-anything</a> · <span data-i18n="f.local">Everything runs in your browser; nothing is uploaded.</span> · <span data-i18n="f.more">More skills like this:</span> <a href="https://zszdsze.github.io/">metro-anything, periodic-anything, iceberg-anything</a></div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { compile, renderHTML, parse, orderOf, arrange, moveInOrder, attachDrag } from './tierlist-core.mjs';
+import { TEMPLATES } from './templates.mjs';
+
+const EXAMPLES = [
+  { file: 'claude-code.tier', en: 'The Claude Code Features Tier List', zh: 'Claude Code 功能排行（英文）', d: { en: 'ranked by how much they change your day', zh: '按对日常工作的改变排' } },
+  { file: 'ai-papers.tier', en: 'The AI Papers Tier List', zh: 'AI 论文排行（英文）', d: { en: 'what to read first to understand LLMs', zh: '想懂大模型先读哪篇' } },
+  { file: 'xiyouji.tier', en: 'Journey to the West monsters (Chinese)', zh: '西游记妖怪 从夯到拉', d: { en: 'by how close they came to eating Tang Sanzang', zh: '按离吃到唐僧肉有多近排' } },
+  { file: 'breakfast.tier', en: 'The Breakfast Tier List', zh: '早餐排行（英文）', d: { en: 'emoji tiles, strong opinions', zh: 'emoji 格子' } },
+];
+
+const I18N = {
+  zh: {
+    'nav.play': '在线试玩', 'nav.gallery': '作品集', 'nav.install': '安装',
+    'hero.title': '万物皆可排成从夯到拉。',
+    'hero.lede': '免费的排行榜（Tier List）生成器，也是给 Claude Code、Codex、Cursor、Gemini CLI 等 AI 助手用的 Agent Skill。AI 调研任何主题，从 S 排到 D（或者从夯排到拉），每一项都写上理由，再画成排行榜。生成的每个网页都能拖动格子重新排名，排好后复制链接发给别人。',
+    'hero.install': '安装 Skill', 'hero.try': '在浏览器里做一张', 'hero.source': 'GitHub 源码',
+    'tb.explain': '在下方列出理由', 'tb.theme': '主题：跟随文件', 'tb.natural': '比例：自然',
+    'tb.share': '复制分享链接', 'tb.open': '打开为网页',
+    'tb.why': '点格子看理由，拖到别的档重新排名。',
+    'tb.hint': '在左边改文字，右边的排行榜实时重画。## 开头是一档，最好的在最上面；“- 名字 | 理由 | 出处”是一项。在右边拖动格子，左边的文字会跟着移动。名字前面放一个 emoji，它就成了格子里的图。',
+    'g.title': '作品集', 'g.sub': '每一张都是一个纯文本 .tier 文件，打开到编辑器里随便改。',
+    'x.title': '不服？自己排。', 'x.sub': '每个示例都有单独的网页：点格子看理由，拖成你自己的排法，然后复制链接发回去。',
+    'h.title': '怎么做一张排行榜',
+    'h.s1': '1. 先说按什么排', 'h.s1p': '“最好”是对谁、为了什么？把标准写在副标题里：“> 按对新手有多大帮助排”。大家知道规则，吵起来才有意思。',
+    'h.s2': '2. 写档位和条目', 'h.s2p': '在上面的编辑器里，每个 ## 标题是一档，最好的在最上面；每一项写成一行：“- 名字 | 为什么在这一档”。名字前面加 emoji 就有图。',
+    'h.s3': '3. 下载或分享', 'h.s3p': '导出 SVG 或 PNG，复制分享链接，或者打开成网页让别人拖着改。选 3:4 比例就是小红书竖图。',
+    'q.what': '什么是 Tier List（排行榜）？', 'q.whatp': '一种按档位排名的图：最上面的 S 档是最好的，往下是 A、B、C、D，每一档放进配得上它的东西。一眼看清一个领域，而且天生适合拿来争论。',
+    'q.free': '这个排行榜生成器免费吗？', 'q.freep': '免费，MIT 开源，不用注册，全部在浏览器里运行，你输入的内容不会上传。',
+    'q.ai': '能让 AI 帮我排吗？', 'q.aip': '能。tierlist-anything 也是一个 Agent Skill：装进 Claude Code、Codex、Cursor 或 Gemini CLI，说一句想排什么，AI 会自己查资料、定标准、给每一项写理由，渲染器画出整张图。',
+    'q.drag': '别人能改我的排名吗？', 'q.dragp': '能。生成的每个网页都能把格子拖到别的档，页面会记下每一项原来在哪一档，新的排法就在他们发回来的链接里。',
+    'q.zh': '支持中文吗？', 'q.zhp': '支持：中文名字和理由、中文断行规则、全角标点、夯 / 顶级 / 人上人 / NPC / 拉完了 档位，还能一键出 3:4 小红书竖图。',
+    'i.title': '在你的 AI 助手里使用', 'i.sub': '装好后直接说：“/tierlist 西游记妖怪 从夯到拉，按离吃到唐僧肉有多近排”。',
+    'i.cc': '作为插件安装。', 'i.any': '任何 Agent', 'i.anyp': 'Codex、Cursor、Gemini CLI、OpenCode 等，用 skills CLI 安装。',
+    'i.cli': '只用渲染器', 'i.clip': '不需要 AI，Node 18+ 即可。',
+    'f.local': '全部在浏览器本地运行，不上传任何内容。', 'f.more': '同系列：',
+    'meta.title': '排行榜生成器 · 免费在线做从夯到拉 Tier List · tierlist-anything',
+    'meta.desc': '免费在线制作任何主题的排行榜（Tier List）：从 S 到 D 或从夯到拉，每一项都有理由，拖动格子重新排名，可导出 SVG 和 PNG。开源，也可以让 Claude Code、Codex、Cursor 帮你查资料自动排。',
+    open: '打开', copied: '分享链接已复制', copiedCmd: '已复制', ok: '没有问题', templates: '模板', examples: '示例',
+  },
+  en: { open: 'Open', copied: 'Share link copied', copiedCmd: 'Copied', ok: 'No problems', templates: 'Templates', examples: 'Examples' },
+};
+
+const $ = (id) => document.getElementById(id);
+const src = $('src'), preview = $('preview'), stage = $('stage'), diag = $('diag');
+const browserLang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const urlLang = new URLSearchParams(location.search).get('lang');
+let lang = browserLang;
+try { lang = localStorage.getItem('tierlist-lang') || browserLang; } catch { /* storage unavailable */ }
+if (urlLang === 'zh' || urlLang === 'en') lang = urlLang;
+let last = null;
+const originals = new Map();
+
+function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+
+const metaDesc = document.querySelector('meta[name="description"]');
+const pageMeta = { title: document.title, desc: metaDesc.content };
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = lang === 'zh' ? I18N.zh['meta.title'] : pageMeta.title;
+  metaDesc.content = lang === 'zh' ? I18N.zh['meta.desc'] : pageMeta.desc;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    if (!originals.has(el)) originals.set(el, el.textContent);
+    el.textContent = lang === 'zh' && I18N.zh[el.dataset.i18n] ? I18N.zh[el.dataset.i18n] : originals.get(el);
+  });
+  $('lang').textContent = lang === 'zh' ? 'EN' : '中文';
+  buildSelect();
+  buildCards();
+}
+
+function buildSelect() {
+  const sel = $('example');
+  const cur = sel.value;
+  sel.innerHTML = '';
+  const g1 = document.createElement('optgroup'); g1.label = t('examples');
+  for (const ex of EXAMPLES) { const o = document.createElement('option'); o.value = `ex:${ex.file}`; o.textContent = ex[lang] || ex.en; g1.appendChild(o); }
+  const g2 = document.createElement('optgroup'); g2.label = t('templates');
+  for (const k of Object.keys(TEMPLATES.en)) { const o = document.createElement('option'); o.value = `tpl:${k}`; o.textContent = `${k}${lang === 'zh' ? '（中文）' : ''}`; g2.appendChild(o); }
+  sel.append(g1, g2);
+  if (cur) sel.value = cur;
+}
+
+function buildCards() {
+  const box = $('cards'), links = $('xlinks');
+  box.innerHTML = ''; links.innerHTML = '';
+  for (const ex of EXAMPLES) {
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = `<img loading="lazy" src="examples/${ex.file.replace(/\.tier$/, '.webp')}" alt="${ex.en}"><div><span><b>${ex[lang] || ex.en}</b><span>${ex.d[lang] || ex.d.en}</span></span><button class="btn" type="button">${t('open')}</button></div>`;
+    c.querySelector('button').onclick = async () => { await loadExample(ex.file); $('example').value = `ex:${ex.file}`; $('play').scrollIntoView(); };
+    box.appendChild(c);
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="examples/${ex.file.replace(/\.tier$/, '.html')}"><b>${ex[lang] || ex.en}</b><span>${ex.d[lang] || ex.d.en}</span></a>`;
+    links.appendChild(li);
+  }
+}
+
+async function loadExample(file) {
+  const res = await fetch(`examples/${file}`);
+  src.value = await res.text();
+  render();
+}
+
+function loadTemplate(kind) {
+  src.value = (TEMPLATES[lang === 'zh' ? 'zh' : 'en'][kind]) || TEMPLATES.en[kind];
+  render();
+}
+
+const opts = () => ({ theme: $('theme').value || undefined, explain: $('explain').checked ? 'on' : undefined, aspect: $('aspect').value || undefined });
+function render() {
+  try {
+    const res = compile(src.value, opts());
+    last = res;
+    if (res.ok) {
+      stage.innerHTML = res.svg;
+      preview.style.background = res.scene.theme.page;
+      preview.style.color = res.scene.theme.caret;
+      attachDrag(stage.querySelector('svg'), {
+        onClick: (i) => {
+          const it = res.scene.doc.items[i];
+          const why = $('why');
+          why.innerHTML = '';
+          const b = document.createElement('b'); b.textContent = it.label.replace(/\n/g, ' ');
+          why.append(b, document.createTextNode(it.note ? `${lang === 'zh' ? '：' : ' — '}${it.note}` : ''));
+        },
+        onDrop: (i, tier, pos) => {
+          const doc = parse(src.value);
+          src.value = arrange(src.value, moveInOrder(orderOf(doc), i, tier, pos));
+          render();
+        },
+      });
+    }
+    const zh = lang === 'zh';
+    const lvl = (l) => (zh ? { error: '错误', warn: '警告', info: '提示' }[l] : l === 'info' ? 'note' : l);
+    const rows = res.diagnostics.map((d) => `<div class="${d.level === 'error' ? 'e' : d.level === 'warn' ? 'w' : ''}">${lvl(d.level)}${d.line ? (zh ? ` · 第 ${d.line} 行` : ` · line ${d.line}`) : ''} · ${escapeHTML(d.message)}</div>`);
+    const stats = res.stats ? (zh ? `${res.stats.items} 项 · ${res.stats.tiers} 档` : `${res.stats.items} items · ${res.stats.tiers} tiers`) : '';
+    diag.innerHTML = rows.length ? rows.join('') : `<div class="ok">✓ ${t('ok')} · ${stats}</div>`;
+    try { localStorage.setItem('tierlist-draft', src.value); } catch { /* storage unavailable */ }
+  } catch (err) {
+    diag.innerHTML = `<div class="e">${escapeHTML(String(err && err.stack || err))}</div>`;
+  }
+}
+
+function escapeHTML(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+let timer = null;
+src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 140); });
+src.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); const p = src.selectionStart; src.setRangeText('  ', p, src.selectionEnd, 'end'); } });
+$('theme').onchange = render;
+$('explain').onchange = render;
+$('aspect').onchange = render;
+$('example').onchange = (e) => { const v = e.target.value; if (v.startsWith('ex:')) loadExample(v.slice(3)); else loadTemplate(v.slice(4)); };
+$('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('tierlist-lang', lang); } catch { /* ignore */ } applyLang(); if (last) render(); };
+
+const fileName = () => ((last && last.scene && last.scene.doc.title) || 'tier-list').replace(/[^\w一-鿿-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'tier-list';
+function download(blob, ext) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${fileName()}.${ext}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+$('dl-svg').onclick = () => last && last.ok && download(new Blob([last.svg], { type: 'image/svg+xml' }), 'svg');
+$('dl-png').onclick = () => {
+  if (!last || !last.ok) return;
+  const img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = last.scene.W * 2; c.height = last.scene.H * 2; const g = c.getContext('2d'); g.scale(2, 2); g.drawImage(img, 0, 0); c.toBlob((b) => download(b, 'png')); };
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(last.svg)}`;
+};
+$('open').onclick = () => { if (!last || !last.ok) return; const url = URL.createObjectURL(new Blob([renderHTML(last.scene, last.svg, src.value, opts())], { type: 'text/html' })); window.open(url, '_blank'); };
+
+const b64u = (bytes) => { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+async function encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  if (typeof CompressionStream === 'function') return `z${b64u(await pipe(bytes, new CompressionStream('deflate-raw')))}`;
+  return `p${b64u(bytes)}`;
+}
+async function decode(s) {
+  const kind = s[0], bytes = unb64u(s.slice(1));
+  if (kind === 'z') return new TextDecoder().decode(await pipe(bytes, new DecompressionStream('deflate-raw')));
+  return new TextDecoder().decode(bytes);
+}
+document.querySelectorAll('.step pre').forEach((pre) => {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = async () => { try { await navigator.clipboard.writeText(pre.firstChild.textContent.trim()); toast(t('copiedCmd')); } catch { /* clipboard blocked */ } };
+  pre.appendChild(b);
+});
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); }
+$('share').onclick = async () => {
+  const url = `${location.origin}${location.pathname}#m=${await encode(src.value)}`;
+  history.replaceState(null, '', url);
+  try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch { prompt('Share link', url); }
+};
+
+async function start() {
+  applyLang();
+  const m = /#m=([\w-]+)/.exec(location.hash);
+  if (m) {
+    try { src.value = await decode(m[1]); render(); return; } catch { /* fall through */ }
+  }
+  let draft = null;
+  try { draft = localStorage.getItem('tierlist-draft'); } catch { /* ignore */ }
+  if (draft && draft.trim()) { src.value = draft; render(); return; }
+  const first = lang === 'zh' ? 'xiyouji.tier' : 'claude-code.tier';
+  $('example').value = `ex:${first}`;
+  await loadExample(first);
+}
+start();
+</script>
+</body>
+</html>

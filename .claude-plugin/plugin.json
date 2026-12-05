@@ -1,0 +1,10 @@
+{
+  "name": "tierlist",
+  "version": "0.1.0",
+  "description": "Turn anything into a tier list: ranked tiles in coloured tiers with a reason for every pick, drawn as SVG, interactive HTML (click for reasons, drag to re-rank, share your order) and PNG.",
+  "author": { "name": "zszdsze", "url": "https://github.com/zszdsze" },
+  "homepage": "https://github.com/zszdsze/tierlist-anything",
+  "repository": "https://github.com/zszdsze/tierlist-anything",
+  "license": "MIT",
+  "keywords": ["tier-list", "tierlist", "ranking", "meme", "infographic", "visualization", "svg"]
+}

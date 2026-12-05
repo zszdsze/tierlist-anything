@@ -1,0 +1,50 @@
+# The Claude Code Features Tier List
+> Ranked by how much each feature changes a developer's daily work with Claude Code
+> As of December 2026 (Claude Code v2.1.337)
+
+footnote: Facts checked against code.claude.com/docs and the claude CLI in December 2026 · an independent ranking, not an official Anthropic one
+
+## S | Changes every session
+- CLAUDE.md | Claude reads it at the start of every session, so build commands, conventions and "never do X" rules stop needing to be re-explained. | https://code.claude.com/docs/en/memory
+- Plan mode | Claude researches and proposes a plan without editing your source, so you fix the approach before any code changes. | https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode
+- Auto mode | Now the default starting mode in the terminal and VS Code, it has a classifier model review actions instead of you, so long tasks run without a stream of permission prompts. | https://code.claude.com/docs/en/permission-modes#eliminate-permission-prompts-with-auto-mode
+- Subagents | Side tasks run in their own context window and hand back only a summary, which keeps the main conversation free of search results and logs you won't need again. | https://code.claude.com/docs/en/sub-agents
+- Checkpoints & /rewind | Every prompt creates a restore point and Esc Esc rewinds code, conversation or both, which makes letting Claude try a risky idea cheap (files changed only by shell commands aren't tracked). | https://code.claude.com/docs/en/checkpointing
+
+## A | Changes most days
+- Skills | Turns the playbooks you keep pasting into /name commands whose body loads only when used, but they pay off only after you write or install them. | https://code.claude.com/docs/en/skills
+- Hooks | Formatting after each edit or blocking a command happens every time instead of when Claude remembers, because hooks are deterministic while CLAUDE.md is only guidance. | https://code.claude.com/docs/en/hooks-guide
+- MCP servers | Claude reads and acts on your issue tracker, database or monitoring directly instead of working from what you paste, though each system needs its own server and a trust check. | https://code.claude.com/docs/en/mcp
+- Auto-compact & /compact | Long sessions keep going when the context fills because Claude Code summarizes older history, and /compact with a focus lets you steer what survives. | https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction
+- /resume & --continue | Sessions are saved as you work, so claude --continue reopens the last one in this directory with its history instead of starting cold. | https://code.claude.com/docs/en/sessions
+- Auto memory | On by default in local sessions, Claude keeps its own notes from your corrections, a quiet gain that needs no effort but is less direct than CLAUDE.md. | https://code.claude.com/docs/en/memory#auto-memory
+- VS Code extension | For VS Code users it becomes the main way to work, with inline diffs, plan review, @-mentions with line ranges and conversations in tabs. | https://code.claude.com/docs/en/vs-code
+- Background tasks | Ctrl+B moves a dev server, test run or subagent to the background, so the conversation carries on while it works. | https://code.claude.com/docs/en/interactive-mode#background-bash-commands
+
+## B | Big for some workflows
+- Git worktrees | Running claude -w <name> gives a session its own checkout on its own branch, which makes two sessions on one repo safe, but it only matters once you work in parallel. | https://code.claude.com/docs/en/worktrees
+- Headless\nmode (-p) | The -p flag turns Claude Code into a scriptable tool for pipes, scripts and CI, a big deal for automation that interactive days never touch. | https://code.claude.com/docs/en/headless
+- Plugins & marketplaces | Installs a bundle of skills, agents, hooks and MCP servers in one step, so its value is the features it delivers rather than a new way of working. | https://code.claude.com/docs/en/plugins/overview
+- Image input | Paste a screenshot with Ctrl+V or drag in a mockup, which is huge for UI bugs and design work and unused on a backend day. | https://code.claude.com/docs/en/common-workflows#work-with-images
+- /code-review | Reviews your branch's changes for correctness bugs inside the session on any plan, a cheap check before you push rather than a change to how you code. | https://code.claude.com/docs/en/code-review-local
+- Agent view | Opened with claude agents, it dispatches and watches many full background sessions from one screen, a new way to work in parallel that is still a research preview. | https://code.claude.com/docs/en/agent-view
+- Cloud sessions | Tasks run on Anthropic-managed infrastructure and keep going after you close your laptop, and --teleport pulls one into your terminal, but they need a paid Claude plan. | https://code.claude.com/docs/en/claude-code-on-the-web
+- Remote Control | Lets you steer a session that keeps running on your own machine from your phone or a browser, great away from the desk and unused at it. | https://code.claude.com/docs/en/remote-control
+- Code intelligence (LSP) | A language-server plugin shows Claude the type errors its own edits introduce and finds symbols by definition, but you install one per language. | https://code.claude.com/docs/en/plugins/code-intelligence
+- JetBrains plugin | Opens Claude's changes in the IDE diff viewer and shares your selection, but it runs the CLI in the IDE's terminal and is still marked Beta. | https://code.claude.com/docs/en/jetbrains
+
+## C | Now and then
+- GitHub Actions | Mention @claude on an issue or pull request and it can implement changes and push commits from CI, which changes team process more than your own day. | https://code.claude.com/docs/en/github-actions
+- Bash sandbox | An OS-enforced limit on the files and hosts Claude's shell commands can reach, set once and rarely noticed, and not available on native Windows. | https://code.claude.com/docs/en/sandboxing
+- Claude in\nChrome | Claude drives a visible Chrome window with your logins to test and debug web apps, essential for front-end checks and idle the rest of the time. | https://code.claude.com/docs/en/chrome
+- /loop | Re-runs a prompt on an interval while the session is open, handy for polling a deploy or babysitting a pull request but rarely needed. | https://code.claude.com/docs/en/scheduled-tasks
+- /goal | Keeps Claude working turn after turn until a model judges your condition met, strong for migrations with a clear finish line and overkill for everyday prompts. | https://code.claude.com/docs/en/goal
+- Dynamic workflows | Claude writes a script that runs many subagents in the background for audits and large migrations, powerful for the few tasks that big. | https://code.claude.com/docs/en/workflows
+- Status line | A shell script you configure shows context use, cost or git branch at the bottom of the screen, useful at a glance but it doesn't change what Claude does. | https://code.claude.com/docs/en/statusline
+- Output styles | Switches Claude's tone and format for a session (Concise, Explanatory, Learning or Proactive), a matter of taste more than capability. | https://code.claude.com/docs/en/output-styles
+
+## D | Niche
+- Agent SDK | Puts Claude Code's agent loop in your own Python or TypeScript app, which changes what you can build, not your daily work in Claude Code. | https://code.claude.com/docs/en/agent-sdk/overview
+- Agent teams | Experimental and off by default, with known limits on resuming and shutdown, so subagents or agent view usually do the job instead. | https://code.claude.com/docs/en/agent-teams
+- Fast mode | Up to 2.5x faster Opus and Fable responses at a higher cost per token, worth it for live debugging but not as a default. | https://code.claude.com/docs/en/fast-mode
+- Vim mode | Vim keys in the prompt box via /config → Editor mode, a comfort for Vim users that changes nothing else. | https://code.claude.com/docs/en/interactive-mode#vim-editor-mode

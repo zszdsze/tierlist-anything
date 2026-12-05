@@ -1,0 +1,14 @@
+{
+  "name": "tierlist-anything",
+  "description": "Turn anything into a tier list: S to D (or 夯 to 拉), a reason for every pick, and tiles readers can drag to re-rank.",
+  "owner": { "name": "zszdsze", "url": "https://github.com/zszdsze" },
+  "plugins": [
+    {
+      "name": "tierlist",
+      "source": "./",
+      "description": "Turn anything into a tier list. The agent researches and ranks the items with a reason for each and writes a short .tier file; a bundled zero-dependency renderer draws SVG, interactive HTML (drag tiles to re-rank, share your order as a link) and PNG.",
+      "version": "0.1.0",
+      "category": "visualization"
+    }
+  ]
+}
